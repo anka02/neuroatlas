@@ -1,4 +1,6 @@
-import {BookOpen,TriangleAlert} from 'lucide-react'
+import {useRef} from 'react'
+import {createPortal} from 'react-dom'
+import {BookOpen,TriangleAlert,ChevronRight,X} from 'lucide-react'
 import {parent,regions} from './catalog'
 const msd='https://www.msdmanuals.com/'
 const lobes=msd+'home/brain-spinal-cord-and-nerve-disorders/brain-dysfunction/brain-dysfunction-by-location'
@@ -86,5 +88,28 @@ export function Injury({id,side}:{id:number,side:number}){
 }
 
 export function Urgent(){
- return <details className="urgent"><summary><TriangleAlert/>Когда нужна срочная помощь</summary><p>Если после удара головой усиливается головная боль, есть повторная рвота, слабость, судороги, спутанность, нарушение речи или человека трудно разбудить, немедленно вызовите экстренную помощь. <a href="https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html" rel="noreferrer" target="_blank">CDC</a></p></details>
+ const dialog=useRef<HTMLDialogElement>(null)
+ return <>
+ <button className="urgent" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>
+ <TriangleAlert/>Когда нужна срочная помощь<ChevronRight/>
+ </button>
+ {createPortal(<dialog ref={dialog} className="urgent-dialog" aria-labelledby="urgent-title"
+ onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
+ <div>
+ <div className="heading"><h2 id="urgent-title">Когда нужна срочная помощь</h2>
+ <button aria-label="Закрыть памятку" onClick={()=>dialog.current?.close()}><X/></button></div>
+ <strong>Немедленно вызовите скорую помощь, если после удара головой появился хотя бы один из этих признаков.</strong>
+ <ul>
+ <li>Головная боль усиливается и не проходит или повторяется рвота.</li>
+ <li>Человек потерял сознание, очень сонлив или его трудно разбудить.</li>
+ <li>Начались судороги, появилась слабость, онемение или нарушилась координация.</li>
+ <li>Речь стала невнятной, человек путается, ведёт себя необычно или не узнаёт близких.</li>
+ <li>Один зрачок стал больше другого.</li>
+ </ul>
+ <p>Если внезапно перекосило лицо, ослабла рука или нарушилась речь, срочно вызывайте скорую даже без травмы и даже если симптомы уже прошли. Это может быть инсульт.</p>
+ <div className="refs"><BookOpen/><a href="https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html" rel="noreferrer" target="_blank">Травма головы · CDC</a><a href="https://www.stroke.org/en/about-stroke/stroke-symptoms" target="_blank" rel="noreferrer">Признаки инсульта · ASA</a></div>
+ <button className="urgent-close" onClick={()=>dialog.current?.close()}>Закрыть</button>
+ </div>
+ </dialog>,document.body)}
+ </>
 }

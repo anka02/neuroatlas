@@ -1,0 +1,51 @@
+.functional{--casedim:#adb1c6;--salmon:#c2b1ff}
+.map-switch [aria-pressed=true]{color:#e1d8ff;background:#383250}
+.functional .search,.anatomic .search{margin:12px 0}
+.function-label{font-size:12px;color:#bbaaf6;margin:11px 9px;font-weight:700}
+.function-list button[aria-pressed=true]{background:linear-gradient(95deg,#a18eff27,#a18eff0f);border-color:#bca2ff40}
+.function-list button[aria-pressed=true] small,.function-list button[aria-pressed=true] svg{color:#c6b6ff}
+.function-list button{padding:9px 10px}
+.functional .case-foot{font-size:12.5px}
+.functional .toolbar span{font-size:12.5px}
+.function-detail .case-heading{margin-bottom:13px}
+.activity-example{background:linear-gradient(115deg,#35304f,#26263d);border-radius:13px;line-height:1.55;border:1px solid #c0abff30;padding:14px 16px;font-weight:600;color:#eeeaff}
+.role-heading{font-size:14px;font-weight:720;margin:20px 0 10px}
+.roles{display:grid;gap:8px;margin-bottom:16px}
+.roles button{align-items:flex-start;justify-content:flex-start;white-space:normal;text-align:left;background:#ffffff04;border:1px solid var(--edge);font-size:13.5px;font-weight:490;line-height:1.5;padding:12px;color:#d4d7e5;border-radius:12px}
+.roles button:hover{background:#ffffff0b}
+.roles button[aria-pressed=true]{background:#b4a1ff12;border-color:#cfc0ff80}
+.roles i{margin-top:5px;width:10px;height:10px;flex-shrink:0;border-radius:50%}
+.roles b{display:block;margin-bottom:5px;font-size:14px}
+.function-detail .contrast{margin:0 0 15px;justify-content:space-between}
+.function-detail .note{color:#b4b8ce}
+.function-caption{max-width:95%;white-space:normal}
+@media(min-width:851px) and (max-width:1200px){
+ .functional .hints,.functional .axes{display:none}
+ .functional .toolbar{bottom:22px}
+ .functional .marker-caption{bottom:80px}
+ .functional .topleft,.functional .topright{top:12px}
+ .functional .toolbar button{min-width:28px;padding-inline:4px}
+}
+@media(max-width:850px){
+ .functional .toolbar{gap:2px}
+ .functional .toolbar span{font-size:11.5px}
+ .functional .hints,.functional .axes{display:none}
+ .functional .role-heading{margin:12px 0 9px}
+ .functional .activity-example{padding:10px 12px;font-size:13px}
+ .function-caption{font-size:11px}
+ .functional .case-heading{margin-bottom:10px}
+}
+@media(max-width:390px),(min-width:851px) and (max-width:941px){
+ .functional .topleft button.glass,.functional .topright button{gap:4px;padding-inline:6px;font-size:11px}
+ .functional .topleft{left:6px}.functional .topright{right:6px}
+ .functional .topleft .view svg:first-child,.functional .topright svg{display:none}
+}
+@media(max-width:359px){
+ .functional .topleft .view{display:none}
+ .anatomic .topleft span{display:none}
+}
+
+.anatomy-links{margin-bottom:13px;font-size:12px;color:#b9bbcc}
+.anatomy-links button{width:100%;margin-top:5px;text-align:left;justify-content:flex-start;white-space:normal;padding:8px 10px;background:#b4a1ff12;color:#d4cbff;font-size:13px}
+.anatomy-links button:hover{background:#b4a1ff2e}
+.anatomy-links svg{width:16px}

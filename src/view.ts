@@ -1,9 +1,10 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
+import {roleColors,roleIndex,type BrainFunction} from './functions'
 import {meshes,binary} from './data'
 import {regions,parent,matches,lobes,internal} from './catalog'
 export const directions:Record<string,number[]>={'Слева':[-1,.22,.28],'Справа':[1,.22,.28],'Спереди':[0,.02,-1],'Сзади':[0,.02,1],'Сверху':[0,1,.001],'Снизу':[0,-1,.001]}
-export type Settings={scenario?:string,viewpoint?:string,mode:number,alpha:number,split:number,side:number,selected:number,isolated:boolean,hidden:number[],axis:number,depth:number,reverse:boolean,tags:boolean}
+export type Settings={network?:BrainFunction,scenario?:string,viewpoint?:string,mode:number,alpha:number,split:number,side:number,selected:number,isolated:boolean,hidden:number[],axis:number,depth:number,reverse:boolean,tags:boolean}
 export const initial:Settings={mode:0,alpha:100,split:0,side:0,selected:0,isolated:false,hidden:[],axis:0,depth:0,reverse:false,tags:true}
 const V=T.Vector3
 const axes=[new V(1,0,0),new V(0,1,0),new V(0,0,1)]
@@ -135,10 +136,14 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number,side?:number)=>voi
  map.needsUpdate=true
  }
  function paint(){
- const {mode,selected,hidden,alpha,side,split,isolated}=state
+ const {mode,selected,hidden,alpha,side,split,isolated,network}=state
  const cut=mode===2
  const natural=new T.Color(mode===4?'#c3b9c9':'#efb3a5'),accent=new T.Color(mode===4?'#ff604d':'#b39bfd')
  const palette=Array.from({length:52},(_,i)=>{
+ if(network){
+ const index=roleIndex(network,i)
+ return new T.Color(index<0?'#ada9bd':roleColors[index])
+ }
  const highlight=matches(selected,i),group=parent(i)
  if(highlight)return accent
  
@@ -149,13 +154,15 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number,side?:number)=>voi
  const g=parent(id),active=matches(selected,id),cortical=lobes.includes(g)
  // Preserve both sides as landmarks when exploring unilateral examples.
  const context=state.scenario&&!isolated&&side!==0&&s!==side
- mesh.visible=(cut||!!context||!side||s===side)&&(shell?!isolated&&alpha>0:
+ const member=network?roleIndex(network,id):-1
+ const inFocus=member>=0&&(!selected||active)&&(!side||side===s)
+ mesh.visible=network?(shell?!isolated:inFocus):(cut||!!context||!side||s===side)&&(shell?!isolated&&alpha>0:
  isolated?active:!hidden.includes(g)&&!hidden.includes(id)&&(!cortical||active&&alpha<85))
  if(!mesh.visible)continue
  mesh.position.x=cut?0:(s===1?-1:1)*split*.37
  const m=mesh.material
  const focus=internal(selected)&&!cut&&!isolated&&!active&&!shell
- const opacity=shell&&!cut?alpha/100:focus?.18:1
+ const opacity=network?(shell?.18:1):shell&&!cut?alpha/100:focus?.18:1
  if(m.transparent!==(opacity<1))m.needsUpdate=true
  m.opacity=opacity;m.transparent=opacity<1;m.depthWrite=!m.transparent;m.forceSinglePass=true
  m.side=m.transparent?T.FrontSide:T.DoubleSide
@@ -164,7 +171,7 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number,side?:number)=>voi
  if(shell){
  const colors=mesh.geometry.attributes.color as T.BufferAttribute
  for(let j=0;j<labels.length;j++){
- const c=context?natural:palette[labels[j]]
+ const c=network?palette[0]:context?natural:palette[labels[j]]
  colors.setXYZ(j,c.r*shading[3*j],c.g*shading[3*j+1],c.b*shading[3*j+2])
  }
  colors.needsUpdate=true
@@ -242,7 +249,8 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number,side?:number)=>voi
  move=0;if(dragging)return
  const id=pick(e)
  if(!id){clear();return}
- tip.hidden=false;tip.textContent=id<0?'Ткань без отдельной метки':regions[id].name
+ const role=state.network?.roles.find(r=>matches(r.id,id))
+ tip.hidden=false;tip.textContent=id<0?'Ткань без отдельной метки':role?.name||regions[id].name
  const rect=canvas.getBoundingClientRect()
  tip.style.left=Math.max(4,Math.min(rect.width-tip.offsetWidth-6,e.clientX-rect.x+14))+'px'
  tip.style.top=Math.max(0,e.clientY-rect.y-43)+'px'
@@ -261,12 +269,12 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number,side?:number)=>voi
  }
  if(next.isolated&&(!prev.isolated||next.selected!==prev.selected||next.side!==prev.side)){
  const bounds=new T.Box3()
- for(const part of parts)if(matches(next.selected,part.id)&&(!next.side||next.side===part.side))bounds.expandByObject(part.mesh)
+ for(const part of parts)if((next.network&&!next.selected?roleIndex(next.network,part.id)>=0:matches(next.selected,part.id))&&(!next.side||next.side===part.side))bounds.expandByObject(part.mesh)
  if(!bounds.isEmpty()){
  const d=camera.position.clone().sub(controls.target);bounds.getCenter(controls.target);camera.position.copy(controls.target).add(d)
  camera.zoom=Math.min(4,145/bounds.getSize(new V()).length());camera.updateProjectionMatrix();controls.update()
  }
- }else if(prev.isolated&&!next.isolated&&!next.scenario&&next.mode!==2)orient()
+ }else if(prev.isolated&&!next.isolated&&!next.scenario&&next.mode!==2)orient(next.network?.angle)
  updateSlice();paint()
  },
  center(id:number,side:number,axis:number){

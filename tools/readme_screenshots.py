@@ -45,6 +45,10 @@ with sync_playwright() as p:
     click('Аксиальный')
     capture('axial')
     tab('Карта')
+    capture('function-speech')
+    click('Долговременная память')
+    capture('function-memory')
+    click('Анатомия')
     capture('map')
 
     tab('ЭЭГ и ERP')

@@ -18,6 +18,7 @@ with sync_playwright() as p:
  print('picked',a.locator('article').inner_text(timeout=4000))
  tool('Сбросить вид')
  click('Карта')
+ click('Анатомия')
  photo('map')
  a.locator('.search input').fill('гиппокамп')
  click('Гиппокамп')

@@ -1,6 +1,6 @@
 nav button{padding:10px 15px}
 nav button:nth-child(5).chosen{background:#462b35;box-shadow:inset 0 0 0 1px #ffae9140}
-nav button:nth-child(5).chosen svg,.trauma article small,.case-label,.compare b,.urgent summary{color:#ffa495}
+nav button:nth-child(5).chosen svg,.trauma article small,.case-label,.compare b{color:#ffa495}
 .trauma{--accent:#ffa495}
 .trauma .row.active{background:#ff917c1c}
 .trauma .row.active .item{color:var(--accent)}
@@ -18,9 +18,19 @@ nav button:nth-child(5).chosen svg,.trauma article small,.case-label,.compare b,
 .general{margin:10px 0}
 .injury-copy .limits,.erp-list p,.reading p,.chart-note{color:#a7aabd;font-size:12.5px}
 summary{cursor:pointer;font-size:13px;font-weight:650}
-.urgent{margin-top:16px}
-.urgent summary{display:flex;align-items:center;gap:8px;font-size:12px}
-.urgent summary svg,.refs svg{width:16px}
+.urgent{margin-top:16px;display:flex;width:100%;padding:12px 9px;white-space:normal;text-align:left;background:#fb906714;border:1px solid #ffab8b40;color:#ffb19e;font-size:13px}
+.urgent:hover{background:#ff977129}
+.urgent svg:last-child{margin-left:auto}
+.urgent svg,.refs svg{width:16px}
+.urgent-dialog{padding:0;width:min(510px,94vw);max-height:90dvh;border:1px solid #ffffff20;background:#1c1e2b;color:#f6f5fc;border-radius:18px;overscroll-behavior:contain}
+.urgent-dialog::backdrop{background:#070812c9}
+.urgent-dialog>div{padding:0 20px 18px;font-size:14px;line-height:1.55}
+.urgent-dialog .heading{background:#1c1e2b;position:sticky;top:0;padding:16px 0 12px;gap:8px}
+.urgent-dialog strong{color:#ffb19e}
+.urgent-dialog ul{padding-left:20px;color:#dcdeee}
+.urgent-dialog li{margin:8px 0}
+.urgent-dialog li::marker{color:#ffa495}
+.urgent-close{background:#ffffff10;width:100%;margin-top:18px;padding:11px}
 .refs{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .refs a{text-underline-offset:3px}
 .erp{display:grid;grid-template-columns:clamp(225px,20vw,290px) minmax(0,1fr) clamp(296px,25vw,355px);min-height:0;flex:1;background:radial-gradient(ellipse at 48% 28%,#25293c,#10121b 60%);overflow:auto;scrollbar-width:thin}
