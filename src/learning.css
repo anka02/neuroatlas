@@ -1,0 +1,127 @@
+nav button{padding:10px 15px}
+nav button:nth-child(5).chosen{background:#462b35;box-shadow:inset 0 0 0 1px #ffae9140}
+nav button:nth-child(5).chosen svg,.trauma article small,.case-label,.compare b,.urgent summary{color:#ffa495}
+.trauma{--accent:#ffa495}
+.trauma .row.active{background:#ff917c1c}
+.trauma .row.active .item{color:var(--accent)}
+.trauma .row.active .item i{background:var(--accent)!important}
+.trauma article{width:326px;max-height:calc(100% - 112px);overflow:auto;scrollbar-width:thin;scrollbar-color:#55566a transparent}
+.trauma article .heading{position:sticky;top:-16px;background:#1c1e2b;padding:6px 0;z-index:1}
+.trauma .actions{margin-top:12px}
+.trauma .actions button:first-child{background:#ff857824;color:#ffb4a1}
+.trauma .viewport:has(~article:not(.mini)){right:324px}
+.traumaPrompt{position:absolute;top:80px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;padding:12px;font-size:13px}
+.injury-copy{border-top:1px solid var(--edge);margin-top:15px;padding-top:16px}
+.case-label,.injury-copy h3,.interpretation h3{font-size:13.5px;font-weight:750;margin:15px 0 5px}
+.injury-copy p,.interpretation p{margin:6px 0 12px;font-size:13.5px}
+.compare,.laterality,.general,.note{border-radius:10px;padding:12px 13px;background:#ffffff09;font-size:12.5px;line-height:1.55;color:#d4d4e4}
+.general{margin:10px 0}
+.injury-copy .limits,.erp-list p,.reading p,.chart-note{color:#a7aabd;font-size:12.5px}
+summary{cursor:pointer;font-size:13px;font-weight:650}
+.urgent{margin-top:16px}
+.urgent summary{display:flex;align-items:center;gap:8px;font-size:12px}
+.urgent summary svg,.refs svg{width:16px}
+.refs{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.refs a{text-underline-offset:3px}
+.erp{display:grid;grid-template-columns:clamp(225px,20vw,290px) minmax(0,1fr) clamp(296px,25vw,355px);min-height:0;flex:1;background:radial-gradient(ellipse at 48% 28%,#25293c,#10121b 60%);overflow:auto;scrollbar-width:thin}
+.erp-list,.interpretation,.experiment{padding:26px 23px;overflow:auto;scrollbar-width:thin;scrollbar-color:#46485d transparent}
+.erp-list,.interpretation{background:var(--panel);border-right:1px solid var(--edge)}
+.erp-list>div{margin:19px -8px}
+.erp-list button{display:flex;align-items:center;gap:14px;text-align:left;width:100%;margin:5px 0;justify-content:flex-start;padding:12px;border:1px solid transparent;border-radius:12px}
+.erp-list button svg{width:21px;height:21px}
+.erp-list button b{font-size:15px;font-weight:750;display:block}
+.erp-list small{display:block;color:#a8adc2;font-size:12px;white-space:normal;margin-top:3px;font-weight:500}
+.erp button[aria-pressed=true]{color:white;background:#ad96ff20;border-color:#ad96ff4a}
+.erp-list p{border-top:1px solid var(--edge);padding-top:16px}
+.interpretation{border-left:1px solid var(--edge);border-right:0}
+.interpretation h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:22px}
+.interpretation h2 span,.exp-title small{font-size:11.5px;color:#c1b6ee;font-weight:600;background:#b29bff14;padding:5px 9px;border-radius:6px;letter-spacing:0}
+.interpretation h3{margin-top:18px}
+.interpretation .note{border-left:2px solid #aa92ff;background:#b19aff0e;border-radius:0 10px 10px 0;margin-top:18px}
+.jump{white-space:normal;text-align:left;color:#c4b8ff;background:#b19aff14;font-size:12.5px;padding:10px 12px;margin:10px 0}
+.jump svg{width:16px}
+.interpretation .refs{margin-top:18px}
+.experiment{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:24px clamp(15px,2.4vw,36px);position:relative}
+.exp-title,.topography,.ends,.line-title,.options,.transport{display:flex;align-items:center;justify-content:space-between}
+.exp-title{font-size:16px;gap:8px;color:#d2d3e2}.exp-title strong{color:white;font-size:21px}.exp-title small{color:#adb3ca;white-space:nowrap;background:#ffffff09}
+.topography{flex:1;gap:4%;justify-content:center;min-height:260px}
+.scalp{flex:none;width:min(64%,46vh,460px);height:auto;max-height:48vh;stroke-width:1}
+.scalp text,.trace text{font:600 7.5px 'Manrope Variable';fill:#d7deee;text-anchor:middle;user-select:none;pointer-events:none}
+.scalp g[role]{cursor:pointer;outline:none}
+.scalp g[role]:hover text,.scalp g[role]:focus text,.scalp g[aria-pressed=true] text{fill:white;font-weight:800;font-size:9px}
+.scalp g[role]:hover circle:first-child,.scalp g[role]:focus-visible circle:first-child{fill:#fff2}
+.reading{width:min(30%,164px);font-size:13px;color:#d5d7e9}
+.reading strong{font-size:clamp(16px,1.8vw,23px);display:block;font-variant-numeric:tabular-nums;margin:4px 0}
+.scale{height:5px;background:linear-gradient(90deg,#86a5ff,#373b51,#ffa28d);border-radius:10px}
+.ends{font-size:12px;margin-top:5px}
+.chart{padding:17px 19px;background:#1a1d2bde;border:1px solid var(--edge);border-radius:15px;font-size:13px}
+.line-title span{color:#beb3e8;font-size:12px}
+.trace{display:block;width:100%;height:auto;cursor:crosshair;margin:6px 0;stroke-width:1}
+.trace text{font-size:13px;fill:#9ea3bc}
+.transport{gap:12px;margin:9px 0 13px}
+.transport b{min-width:55px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+.transport button{flex-shrink:0}
+.transport button:first-child{border-radius:50%;color:#191527;background:#b9a6ff}
+.transport svg{width:17px;height:17px}
+.options{gap:4px;border-radius:10px;background:#10121b;padding:3px}
+.options button{flex:1;font-size:12.5px;border:1px solid transparent}
+.chart-note{margin:9px 0 0}
+@media(min-width:1000px) and (max-width:1150px){
+ nav button{padding:9px 11px;font-size:13px}header{padding:0 14px;gap:8px}
+ .trauma .viewport:has(~article:not(.mini)){right:280px}.trauma article{width:291px;right:13px}
+}
+@media(max-width:999px){
+ nav button{padding:8px 10px;font-size:12.5px;gap:5px}
+ header{gap:5px;padding:0 12px}.brand{font-size:17px;gap:5px}.brand img{width:29px}.help span{display:none}
+ .erp{display:block}.erp-list,.interpretation,.experiment{overflow:visible;padding:17px 22px}
+ .erp-list{border-bottom:1px solid var(--edge);padding:10px 14px}
+ .erp-list h2,.erp-list p,.erp-list small{display:none}
+ .erp-list>div{display:flex;overflow:auto;margin:0;gap:6px;scrollbar-width:thin}
+ .erp-list button{flex:1;justify-content:center;gap:6px;padding:8px;min-width:max-content;margin:0}
+ .erp-list button b{font-size:13px}.erp-list button svg{width:15px}
+ .experiment{max-width:720px;margin:auto}.topography{min-height:0}
+ .trauma .viewport:has(~article:not(.mini)){right:0;bottom:40%}
+ .trauma article{top:auto;bottom:79px;max-height:32%;left:14px;right:14px;width:auto;padding:10px 16px}
+ .trauma article .heading{top:-11px}
+ .trauma .toolbar{bottom:15px}.trauma .hints,.trauma .axes{display:none}
+ .trauma .depth{bottom:75px}.trauma .depth+article{bottom:136px}
+}
+@media(min-width:711px) and (max-width:850px){
+ nav button svg{display:none}
+}
+@media(max-width:710px){
+ nav{top:56px;width:calc(100% - 16px);max-width:500px;gap:2px}
+ nav button{font-size:clamp(10px,2.85vw,13px);padding:9px 2px;flex:auto;gap:3px;letter-spacing:-.25px}
+ nav button svg{display:none}
+ .erp{margin-top:51px}
+ .erp-list{padding:5px 8px;position:sticky;top:0;z-index:2}
+ .erp-list>div{gap:2px;flex-wrap:wrap}
+ .erp-list button{padding:7px 3px;min-width:auto}
+ .erp-list button svg{display:none}
+ .erp-list button b{font-size:clamp(10px,2.7vw,13px)}
+ .experiment{padding:12px;gap:7px}.exp-title{font-size:12px}.exp-title strong{font-size:15px}
+ .exp-title small{font-size:10px;padding:4px}.reading,.reading p{font-size:11px}
+ .topography{gap:0;justify-content:space-between}.reading{width:32%}.scalp{width:66%}
+ .chart{padding:12px 10px}.options button{font-size:11px;padding:7px 1px}
+ .chart-note{font-size:11.5px}.trace text{font-size:18px}
+ .interpretation{padding:17px}.interpretation h2{font-size:19px}
+ .traumaPrompt{top:115px}
+ .trauma .viewport:has(~article:not(.mini)){bottom:calc(32% + 65px)}
+}
+.difference{font-size:12px;line-height:1.55;color:#c1b6ee;margin-top:8px}
+@media(min-width:1000px){
+ .topography{min-height:240px;position:relative}
+ .scalp{height:100%;width:67%;min-height:0;max-height:100%}
+ .chart,.exp-title{flex-shrink:0}
+ .trace{max-height:clamp(135px,21vh,225px)}
+ .trauma .stage:has(article:not(.mini)) .toolbar,.trauma .stage:has(article:not(.mini)) .hints,.trauma .stage:has(article:not(.mini)) .depth{left:calc(50% - 155px)}
+ .trauma .stage:has(article:not(.mini)) .axes{right:52px}
+}
+@media(min-width:1000px) and (max-width:1180px){
+ .trauma .stage:has(article:not(.mini)) .hints,.trauma .stage:has(article:not(.mini)) .axes{display:none}
+}
+@media(min-width:851px) and (max-width:920px){nav button{padding:9px 7px}}
+@media(max-height:700px) and (min-width:1000px){
+ .experiment{padding-block:14px;gap:7px}.topography{min-height:208px}.chart{padding-block:10px}
+ .reading p,.difference{font-size:11px}
+}

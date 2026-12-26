@@ -72,3 +72,7 @@ export const parent=(id:number)=>groups.find(g=>regions[g].ids.includes(id))||id
 export const internal=(id:number)=>[105,106,107,109].includes(parent(id))||id===39
 export const matches=(target:number,id:number)=>!!regions[target]?.ids.includes(id)
 regions[48].color='#b097fd';regions[19].color='#fb8877';regions[40].color='#f4c477';regions[49].color='#7bcbbe';regions[21].color='#e789b4'
+
+// Illustrative atlas parcels, not functional boundaries. Keep each parcel's lobe colour.
+regions[201]={id:201,name:'Нижняя лобная извилина',ids:[32,22],text:'',color:'#ff816c'}
+regions[202]={id:202,name:'Верхняя и средняя височные извилины',ids:[45,28],text:'',color:'#ff816c'}

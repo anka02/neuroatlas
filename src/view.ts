@@ -3,7 +3,7 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {meshes,binary} from './data'
 import {regions,parent,matches,lobes,internal} from './catalog'
 export const directions:Record<string,number[]>={'Слева':[-1,.22,.28],'Справа':[1,.22,.28],'Спереди':[0,.02,-1],'Сзади':[0,.02,1],'Сверху':[0,1,.001],'Снизу':[0,-1,.001]}
-export type Settings={mode:number,alpha:number,split:number,side:number,selected:number,isolated:boolean,hidden:number[],axis:number,depth:number,reverse:boolean,tags:boolean}
+export type Settings={scenario?:string,viewpoint?:string,mode:number,alpha:number,split:number,side:number,selected:number,isolated:boolean,hidden:number[],axis:number,depth:number,reverse:boolean,tags:boolean}
 export const initial:Settings={mode:0,alpha:100,split:0,side:0,selected:0,isolated:false,hidden:[],axis:0,depth:0,reverse:false,tags:true}
 const V=T.Vector3
 const axes=[new V(1,0,0),new V(0,1,0),new V(0,0,1)]
@@ -26,7 +26,7 @@ function material(cerebellum:boolean){
  m.customProgramCacheKey=()=>String(cerebellum)
  return m
 }
-export function viewer(box:HTMLDivElement,onSelect:(id:number)=>void,onZoom:(z:number)=>void,onError:()=>void){
+export function viewer(box:HTMLDivElement,onSelect:(id:number,side?:number)=>void,onZoom:(z:number)=>void,onError:()=>void){
  const r=new T.WebGLRenderer({alpha:true,antialias:true})
  const canvas=r.domElement;box.prepend(canvas)
  r.setPixelRatio(Math.min(2,devicePixelRatio));r.localClippingEnabled=true
@@ -137,17 +137,19 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number)=>void,onZoom:(z:n
  function paint(){
  const {mode,selected,hidden,alpha,side,split,isolated}=state
  const cut=mode===2
- const natural=new T.Color('#efb3a5'),accent=new T.Color('#b39bfd')
+ const natural=new T.Color(mode===4?'#c3b9c9':'#efb3a5'),accent=new T.Color(mode===4?'#ff604d':'#b39bfd')
  const palette=Array.from({length:52},(_,i)=>{
  const highlight=matches(selected,i),group=parent(i)
  if(highlight)return accent
  
- if((mode===1||group===107||group===109)&&regions[i])return new T.Color(regions[i].color)
+ if(mode!==4&&(mode===1||group===107||group===109)&&regions[i])return new T.Color(regions[i].color)
  return natural
  })
  for(const {mesh,id,side:s,shell,labels,shading,idx} of parts){
  const g=parent(id),active=matches(selected,id),cortical=lobes.includes(g)
- mesh.visible=(cut||!side||s===side)&&(shell?!isolated&&alpha>0:
+ // Preserve both sides as landmarks when exploring unilateral examples.
+ const context=state.scenario&&!isolated&&side!==0&&s!==side
+ mesh.visible=(cut||!!context||!side||s===side)&&(shell?!isolated&&alpha>0:
  isolated?active:!hidden.includes(g)&&!hidden.includes(id)&&(!cortical||active&&alpha<85))
  if(!mesh.visible)continue
  mesh.position.x=cut?0:(s===1?-1:1)*split*.37
@@ -158,11 +160,11 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number)=>void,onZoom:(z:n
  m.opacity=opacity;m.transparent=opacity<1;m.depthWrite=!m.transparent;m.forceSinglePass=true
  m.side=m.transparent?T.FrontSide:T.DoubleSide
  m.clippingPlanes=cut?[plane]:[]
- m.color.copy(shell?new T.Color(0xffffff):palette[id])
+ m.color.copy(shell?new T.Color(0xffffff):context?natural:palette[id])
  if(shell){
  const colors=mesh.geometry.attributes.color as T.BufferAttribute
  for(let j=0;j<labels.length;j++){
- const c=palette[labels[j]]
+ const c=context?natural:palette[labels[j]]
  colors.setXYZ(j,c.r*shading[3*j],c.g*shading[3*j+1],c.b*shading[3*j+2])
  }
  colors.needsUpdate=true
@@ -198,12 +200,14 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number)=>void,onZoom:(z:n
  if(!anchors.has(108))anchors.set(108,[])
  anchors.get(108)!.push(new V().fromBufferAttribute(pos,k))
  }
- mesh.userData={id,labels,shell};scene.add(mesh)
+ mesh.userData={id,labels,shell,side};scene.add(mesh)
  parts.push({mesh,id,side,shell,labels,shading:geo.attributes.color.array.slice() as Float32Array,idx:geo.index!.clone()})
  }
  updateSlice();paint();box.classList.add('ready')
  }).catch(e=>{console.error(e);onError()})
+ let pickedSide=0
  function pick(e:PointerEvent){
+ pickedSide=0
  const rect=canvas.getBoundingClientRect()
  ray.setFromCamera(new T.Vector2((e.clientX-rect.x)/rect.width*2-1,1-(e.clientY-rect.y)/rect.height*2),camera)
  for(const hit of ray.intersectObjects(scene.children,false)){
@@ -217,6 +221,7 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number)=>void,onZoom:(z:n
  }
  if(state.mode===2&&plane.distanceToPoint(hit.point)<0)continue
  if(o.userData.shell&&state.alpha<55&&state.mode!==2)continue
+ pickedSide=o.userData.side
  return o.userData.shell?o.userData.labels[hit.face!.a] as number:o.userData.id as number
  }
  return 0
@@ -227,7 +232,7 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number)=>void,onZoom:(z:n
  canvas.onpointerup=e=>{
  dragging=false;canvas.style.cursor='grab'
  if(e.button===0&&start.distanceTo(new T.Vector2(e.clientX,e.clientY))<5){
- const id=pick(e);if(id>=0)onSelect(id)
+ const id=pick(e);if(id>=0)onSelect(id,state.scenario?pickedSide:undefined)
  }
  }
  canvas.onpointerleave=clear
@@ -251,6 +256,9 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number)=>void,onZoom:(z:n
  if(next.mode===2&&(prev.mode!==2||prev.axis!==next.axis||prev.reverse!==next.reverse)){
  orient((next.reverse?['Справа','Снизу','Спереди']:['Слева','Сверху','Сзади'])[next.axis])
  }
+ if(next.scenario&&!next.isolated&&(next.scenario!==prev.scenario||prev.isolated)){
+ orient(next.viewpoint)
+ }
  if(next.isolated&&(!prev.isolated||next.selected!==prev.selected||next.side!==prev.side)){
  const bounds=new T.Box3()
  for(const part of parts)if(matches(next.selected,part.id)&&(!next.side||next.side===part.side))bounds.expandByObject(part.mesh)
@@ -258,7 +266,7 @@ export function viewer(box:HTMLDivElement,onSelect:(id:number)=>void,onZoom:(z:n
  const d=camera.position.clone().sub(controls.target);bounds.getCenter(controls.target);camera.position.copy(controls.target).add(d)
  camera.zoom=Math.min(4,145/bounds.getSize(new V()).length());camera.updateProjectionMatrix();controls.update()
  }
- }else if(prev.isolated&&!next.isolated&&next.mode!==2)orient()
+ }else if(prev.isolated&&!next.isolated&&!next.scenario&&next.mode!==2)orient()
  updateSlice();paint()
  },
  center(id:number,side:number,axis:number){
